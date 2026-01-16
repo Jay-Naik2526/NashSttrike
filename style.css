@@ -1,0 +1,306 @@
+/* --- GLOBAL THEME & RESET --- */
+:root {
+    --neon-green: #0f0;
+    --dark-bg: #050505;
+    --text-dim: #004400;
+}
+
+body {
+    background-color: #000;
+    margin: 0;
+    color: var(--neon-green);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+/* --- LOGIN PAGE SPECIFIC (index.html) --- */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hacker-box {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--neon-green);
+    padding: 30px;
+    width: 380px;
+    box-shadow: 0 0 20px var(--neon-green);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+}
+
+.event-header h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+}
+
+.sub-event {
+    margin: 5px 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--neon-green);
+}
+
+/* Fix for overlapping CC Logo on Login Page */
+.logo-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.event-logo {
+    max-width: 180px;
+    height: auto;
+    filter: none !important; /* Shows original CC logo colors */
+}
+
+.auth-status {
+    font-size: 11px;
+    border-top: 1px solid var(--text-dim);
+    padding-top: 10px;
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+input {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid var(--text-dim);
+    color: var(--neon-green);
+    padding: 12px;
+    box-sizing: border-box;
+    outline: none;
+    font-family: 'Courier New', monospace;
+}
+
+input:focus {
+    border-color: var(--neon-green);
+}
+
+.hack-btn {
+    width: 100%;
+    background: var(--neon-green);
+    color: #000;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.hack-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 15px #fff;
+}
+
+.terminal-output {
+    background: #000;
+    font-size: 10px;
+    padding: 8px;
+    border: 1px solid var(--text-dim);
+    height: 40px;
+    text-align: left;
+}
+
+/* --- FEED PAGE SPECIFIC (feed.html) --- */
+.hacker-nav {
+    background: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid var(--neon-green);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    max-width: 935px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Fix for CC logo in the Navbar */
+.cc-nav-logo {
+    width: 80px;
+    height: auto;
+    filter: none !important; /* Ensures CC logo is not white */
+}
+
+.search-bar {
+    background: #111;
+    color: var(--neon-green);
+    border: 1px solid var(--text-dim);
+    padding: 5px 15px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.feed-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding-bottom: 60px;
+}
+
+.hacker-post {
+    background: #000;
+    border: 1px solid var(--neon-green);
+    margin-bottom: 25px;
+}
+
+.post-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #111;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--neon-green);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.post-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+}
+
+.location {
+    font-size: 11px;
+    color: var(--neon-green);
+    opacity: 0.8;
+}
+
+/* Image Container with Scanline */
+.post-image-container {
+    position: relative;
+    width: 100%;
+}
+
+#target-photo {
+    width: 100%;
+    display: block;
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+}
+
+/* Post Footer */
+.post-footer {
+    padding: 16px;
+}
+
+.actions {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.likes-count {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.caption {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #eee;
+}
+
+.caption strong {
+    color: var(--neon-green);
+}
+
+.timestamp {
+    font-size: 10px;
+    color: #555;
+    margin-top: 12px;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+/* Log Box styling */
+.log-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--text-dim);
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+}
+
+#log-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#log-list li {
+    margin-bottom: 5px;
+}
+
+/* Animations */
+.blink {
+    animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
